@@ -1,0 +1,48 @@
+#! /usr/bin/vvp
+:ivl_version "12.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/system.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/va_math.vpi";
+S_0x6514ba4d5880 .scope module, "relu_tb" "relu_tb" 2 3;
+ .timescale -9 -12;
+v0x6514ba4e7970_0 .var/s "in", 31 0;
+v0x6514ba4e7a30_0 .net/s "out", 31 0, L_0x6514ba4f7ce0;  1 drivers
+S_0x6514ba4d5a10 .scope module, "uut" "relu" 2 8, 3 1 0, S_0x6514ba4d5880;
+ .timescale 0 0;
+    .port_info 0 /INPUT 32 "in";
+    .port_info 1 /OUTPUT 32 "out";
+P_0x6514ba4d5bf0 .param/l "DATA_WIDTH" 0 3 2, +C4<00000000000000000000000000100000>;
+L_0x73d45e1b7018 .functor BUFT 1, C4<00000000000000000000000000000000>, C4<0>, C4<0>, C4<0>;
+v0x6514ba49c490_0 .net/2s *"_ivl_0", 31 0, L_0x73d45e1b7018;  1 drivers
+v0x6514ba4e7550_0 .net *"_ivl_2", 0 0, L_0x6514ba4f7b70;  1 drivers
+L_0x73d45e1b7060 .functor BUFT 1, C4<00000000000000000000000000000000>, C4<0>, C4<0>, C4<0>;
+v0x6514ba4e7610_0 .net/2s *"_ivl_4", 31 0, L_0x73d45e1b7060;  1 drivers
+v0x6514ba4e7700_0 .net/s "in", 31 0, v0x6514ba4e7970_0;  1 drivers
+v0x6514ba4e77e0_0 .net/s "out", 31 0, L_0x6514ba4f7ce0;  alias, 1 drivers
+L_0x6514ba4f7b70 .cmp/gt.s 32, L_0x73d45e1b7018, v0x6514ba4e7970_0;
+L_0x6514ba4f7ce0 .functor MUXZ 32, v0x6514ba4e7970_0, L_0x73d45e1b7060, L_0x6514ba4f7b70, C4<>;
+    .scope S_0x6514ba4d5880;
+T_0 ;
+    %vpi_call 2 15 "$dumpfile", "waveforms/relu.vcd" {0 0 0};
+    %vpi_call 2 16 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x6514ba4d5880 {0 0 0};
+    %pushi/vec4 4294967286, 0, 32;
+    %store/vec4 v0x6514ba4e7970_0, 0, 32;
+    %delay 10000, 0;
+    %vpi_call 2 22 "$display", "Input=%d Output=%d", v0x6514ba4e7970_0, v0x6514ba4e7a30_0 {0 0 0};
+    %pushi/vec4 25, 0, 32;
+    %store/vec4 v0x6514ba4e7970_0, 0, 32;
+    %delay 10000, 0;
+    %vpi_call 2 28 "$display", "Input=%d Output=%d", v0x6514ba4e7970_0, v0x6514ba4e7a30_0 {0 0 0};
+    %vpi_call 2 30 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "tb/relu_tb.v";
+    "rtl/relu.v";

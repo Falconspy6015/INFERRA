@@ -1,0 +1,43 @@
+$date
+	Thu Jun 25 07:07:00 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module pool_tb $end
+$var wire 32 ! max_out [31:0] $end
+$var reg 32 " a [31:0] $end
+$var reg 32 # b [31:0] $end
+$var reg 32 $ c [31:0] $end
+$var reg 32 % d [31:0] $end
+$scope module uut $end
+$var wire 32 & a [31:0] $end
+$var wire 32 ' b [31:0] $end
+$var wire 32 ( c [31:0] $end
+$var wire 32 ) d [31:0] $end
+$var parameter 32 * DATA_WIDTH $end
+$var reg 32 + max_out [31:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b100000 *
+$end
+#0
+$dumpvars
+b1001 +
+b111 )
+b10 (
+b1001 '
+b11 &
+b111 %
+b10 $
+b1001 #
+b11 "
+b1001 !
+$end
+#10000

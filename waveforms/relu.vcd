@@ -1,0 +1,36 @@
+$date
+	Thu Jun 25 07:06:16 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module relu_tb $end
+$var wire 32 ! out [31:0] $end
+$var reg 32 " in [31:0] $end
+$scope module uut $end
+$var wire 32 # in [31:0] $end
+$var wire 32 $ out [31:0] $end
+$var parameter 32 % DATA_WIDTH $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b100000 %
+$end
+#0
+$dumpvars
+b0 $
+b11111111111111111111111111110110 #
+b11111111111111111111111111110110 "
+b0 !
+$end
+#10000
+b11001 !
+b11001 $
+b11001 "
+b11001 #
+#20000

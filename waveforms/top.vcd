@@ -1,0 +1,263 @@
+$date
+	Thu Jun 25 07:13:26 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module top_tb $end
+$var wire 32 ! pool_out [31:0] $end
+$var reg 1 " clk $end
+$var reg 1 # rst $end
+$var reg 8 $ w0 [7:0] $end
+$var reg 8 % w1 [7:0] $end
+$var reg 8 & w2 [7:0] $end
+$var reg 8 ' w3 [7:0] $end
+$var reg 8 ( w4 [7:0] $end
+$var reg 8 ) w5 [7:0] $end
+$var reg 8 * w6 [7:0] $end
+$var reg 8 + w7 [7:0] $end
+$var reg 8 , w8 [7:0] $end
+$var reg 8 - x0 [7:0] $end
+$var reg 8 . x1 [7:0] $end
+$var reg 8 / x2 [7:0] $end
+$var reg 8 0 x3 [7:0] $end
+$var reg 8 1 x4 [7:0] $end
+$var reg 8 2 x5 [7:0] $end
+$var reg 8 3 x6 [7:0] $end
+$var reg 8 4 x7 [7:0] $end
+$var reg 8 5 x8 [7:0] $end
+$scope module uut $end
+$var wire 1 " clk $end
+$var wire 1 # rst $end
+$var wire 8 6 w0 [7:0] $end
+$var wire 8 7 w1 [7:0] $end
+$var wire 8 8 w2 [7:0] $end
+$var wire 8 9 w3 [7:0] $end
+$var wire 8 : w4 [7:0] $end
+$var wire 8 ; w5 [7:0] $end
+$var wire 8 < w6 [7:0] $end
+$var wire 8 = w7 [7:0] $end
+$var wire 8 > w8 [7:0] $end
+$var wire 8 ? x0 [7:0] $end
+$var wire 8 @ x1 [7:0] $end
+$var wire 8 A x2 [7:0] $end
+$var wire 8 B x3 [7:0] $end
+$var wire 8 C x4 [7:0] $end
+$var wire 8 D x5 [7:0] $end
+$var wire 8 E x6 [7:0] $end
+$var wire 8 F x7 [7:0] $end
+$var wire 8 G x8 [7:0] $end
+$var wire 32 H relu_out [31:0] $end
+$var wire 32 I pool_out [31:0] $end
+$var wire 32 J conv_out [31:0] $end
+$scope module conv_inst $end
+$var wire 1 " clk $end
+$var wire 1 # rst $end
+$var wire 8 K w0 [7:0] $end
+$var wire 8 L w1 [7:0] $end
+$var wire 8 M w2 [7:0] $end
+$var wire 8 N w3 [7:0] $end
+$var wire 8 O w4 [7:0] $end
+$var wire 8 P w5 [7:0] $end
+$var wire 8 Q w6 [7:0] $end
+$var wire 8 R w7 [7:0] $end
+$var wire 8 S w8 [7:0] $end
+$var wire 8 T x0 [7:0] $end
+$var wire 8 U x1 [7:0] $end
+$var wire 8 V x2 [7:0] $end
+$var wire 8 W x3 [7:0] $end
+$var wire 8 X x4 [7:0] $end
+$var wire 8 Y x5 [7:0] $end
+$var wire 8 Z x6 [7:0] $end
+$var wire 8 [ x7 [7:0] $end
+$var wire 8 \ x8 [7:0] $end
+$var parameter 32 ] ACC_WIDTH $end
+$var parameter 32 ^ DATA_WIDTH $end
+$var reg 32 _ conv_out [31:0] $end
+$upscope $end
+$scope module pool_inst $end
+$var wire 32 ` b [31:0] $end
+$var wire 32 a c [31:0] $end
+$var wire 32 b d [31:0] $end
+$var wire 32 c a [31:0] $end
+$var parameter 32 d DATA_WIDTH $end
+$var reg 32 e max_out [31:0] $end
+$upscope $end
+$scope module relu_inst $end
+$var wire 32 f in [31:0] $end
+$var wire 32 g out [31:0] $end
+$var parameter 32 h DATA_WIDTH $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b100000 h
+b100000 d
+b1000 ^
+b100000 ]
+$end
+#0
+$dumpvars
+bx g
+bx f
+bx e
+bx c
+b0 b
+b0 a
+b0 `
+bx _
+bx \
+bx [
+bx Z
+bx Y
+bx X
+bx W
+bx V
+bx U
+bx T
+bx S
+bx R
+bx Q
+bx P
+bx O
+bx N
+bx M
+bx L
+bx K
+bx J
+bx I
+bx H
+bx G
+bx F
+bx E
+bx D
+bx C
+bx B
+bx A
+bx @
+bx ?
+bx >
+bx =
+bx <
+bx ;
+bx :
+bx 9
+bx 8
+bx 7
+bx 6
+bx 5
+bx 4
+bx 3
+bx 2
+bx 1
+bx 0
+bx /
+bx .
+bx -
+bx ,
+bx +
+bx *
+bx )
+bx (
+bx '
+bx &
+bx %
+bx $
+1#
+0"
+bx !
+$end
+#5000
+b0 !
+b0 I
+b0 e
+b0 H
+b0 c
+b0 g
+b0 J
+b0 _
+b0 f
+1"
+#10000
+0"
+b1 ,
+b1 >
+b1 S
+b1 +
+b1 =
+b1 R
+b1 *
+b1 <
+b1 Q
+b1 )
+b1 ;
+b1 P
+b1 (
+b1 :
+b1 O
+b1 '
+b1 9
+b1 N
+b1 &
+b1 8
+b1 M
+b1 %
+b1 7
+b1 L
+b1 $
+b1 6
+b1 K
+b1001 5
+b1001 G
+b1001 \
+b1000 4
+b1000 F
+b1000 [
+b111 3
+b111 E
+b111 Z
+b110 2
+b110 D
+b110 Y
+b101 1
+b101 C
+b101 X
+b100 0
+b100 B
+b100 W
+b11 /
+b11 A
+b11 V
+b10 .
+b10 @
+b10 U
+b1 -
+b1 ?
+b1 T
+0#
+#15000
+b101101 !
+b101101 I
+b101101 e
+b101101 H
+b101101 c
+b101101 g
+b101101 J
+b101101 _
+b101101 f
+1"
+#20000
+0"
+#25000
+1"
+#30000
+0"
+#35000
+1"
+#40000
+0"

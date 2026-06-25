@@ -1,71 +1,145 @@
 # Inferra
 
-Inferra is a parameterized FPGA-based CNN accelerator designed for low-latency INT8 neural network inference.
+Inferra is a parameterized RTL-based CNN accelerator implementing the fundamental building blocks of neural network inference using Verilog. The project demonstrates a hardware pipeline consisting of convolution, activation, and pooling modules verified through RTL simulation.
 
 ## Overview
 
-Inferra accelerates convolutional neural networks using a custom RTL architecture consisting of:
+Inferra implements the core computational stages of CNN inference:
 
-- Pipelined Convolution Engine
-- Parallel MAC Arrays
-- ReLU Activation Unit
-- Max-Pooling Engine
-- BRAM-Based Feature Map Storage
-- Parameterized Control Logic
+* 3×3 Convolution Engine
+* Multiply-Accumulate (MAC) Processing Element
+* ReLU Activation Unit
+* 2×2 Max-Pooling Engine
+* Top-Level CNN Pipeline Integration
+* RTL Verification using Icarus Verilog & GTKWave
 
 ## Architecture
 
-Input Feature Maps
+```
+Input Feature Map
         │
         ▼
- ┌────────────┐
- │ Conv Engine│
- └────────────┘
+┌────────────────┐
+│ 3×3 Convolution│
+└────────────────┘
         │
         ▼
- ┌────────────┐
- │    ReLU    │
- └────────────┘
+┌────────────────┐
+│      ReLU      │
+└────────────────┘
         │
         ▼
- ┌────────────┐
- │ Max Pool   │
- └────────────┘
+┌────────────────┐
+│  2×2 Max Pool  │
+└────────────────┘
         │
         ▼
- ┌────────────┐
- │ Classifier │
- └────────────┘
+Output Feature Map
+```
+
+## Repository Structure
+
+```
+Inferra/
+├── rtl/
+│   ├── mac.v
+│   ├── conv.v
+│   ├── relu.v
+│   ├── pool.v
+│   └── top.v
+├── tb/
+│   ├── mac_tb.v
+│   ├── conv_tb.v
+│   ├── relu_tb.v
+│   ├── pool_tb.v
+│   └── top_tb.v
+├── waveforms/
+├── docs/
+└── README.md
+```
 
 ## Features
 
-- INT8 Fixed Point Inference
-- Parameterized Kernel Sizes
-- Parallel Multiply-Accumulate Units
-- BRAM-Based Memory Hierarchy
-- RTL Verification Testbench
+* Parameterized RTL modules
+* INT8 signed arithmetic
+* 3×3 convolution engine
+* ReLU activation
+* 2×2 max pooling
+* End-to-end CNN pipeline verification
+* VCD waveform generation
+* GTKWave visualization
+
+## Verification
+
+Each RTL module is independently verified through dedicated testbenches:
+
+* MAC Processing Element
+* Convolution Engine
+* ReLU Activation
+* Max Pooling
+* Complete CNN Pipeline
+
+Simulation environment:
+
+* Icarus Verilog
+* GTKWave
+
+## Results
+
+Example Outputs
+
+| Kernel      | Output |
+| ----------- | -----: |
+| Sobel-style |      9 |
+| All-Ones    |     45 |
+
+## Build & Run
+
+Compile:
+
+```bash
+iverilog -o inferra_tb rtl/*.v tb/top_tb.v
+```
+
+Run:
+
+```bash
+vvp inferra_tb
+```
+
+View Waveforms:
+
+```bash
+gtkwave waveforms/top.vcd
+```
 
 ## Development Roadmap
 
-- [x] Architecture Design
-- [x] RTL Module Specification
-- [ ] Convolution Engine
-- [ ] MAC Array
-- [ ] Pooling Unit
-- [ ] Memory Controller
-- [ ] End-to-End CNN Inference
+* [x] RTL Architecture
+* [x] MAC Processing Element
+* [x] 3×3 Convolution Engine
+* [x] ReLU Activation
+* [x] 2×2 Max Pooling
+* [x] Top-Level Pipeline Integration
+* [x] RTL Verification
+* [ ] Sliding Window Convolution
+* [ ] Parallel MAC Array Architecture
+* [ ] BRAM-Based Feature Map Buffer
+* [ ] AXI Interface
+* [ ] FPGA Deployment (Vivado)
 
 ## Tools
 
-- Verilog
-- Icarus Verilog
-- GTKWave
-- Vivado (Planned)
+* Verilog HDL
+* Icarus Verilog
+* GTKWave
+* Vivado (Planned)
 
-## Target Applications
+## Applications
 
-- Edge AI
-- Embedded Vision
-- FPGA Inference
-- Autonomous Systems
-# CMOS-Two-Stage-Op-Amp-Design
+* FPGA-based AI Acceleration
+* Edge AI
+* Embedded Vision
+* Hardware CNN Inference
+* Digital System Design
+
